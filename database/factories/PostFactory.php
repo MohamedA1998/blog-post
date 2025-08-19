@@ -19,6 +19,7 @@ class PostFactory extends Factory
         return [
             'title' => fake()->sentence(),
             'content' => fake()->paragraph(),
+            'image' => fake()->imageUrl(),
         ];
     }
 }
