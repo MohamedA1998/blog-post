@@ -11,11 +11,12 @@ class PostRepositorys
         private Post $post,
     ) {}
 
-    public function index()
+    public function index($guard = 'api')
     {
         $posts = $this->post->query()
-            ->latest('id')
-            ->paginate(15);
+            ->latest('id');
+
+        $posts = $guard == 'api' ? $posts->paginate(15) : $posts->get();
 
         return $posts;
     }

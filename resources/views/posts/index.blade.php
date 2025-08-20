@@ -49,12 +49,6 @@
 
     @push('scripts')
         <script>
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-
             $(document).ready(function() {
                 $('#staticBackdrop').on('show.bs.modal', function(event) {
                     var button = $(event.relatedTarget);

@@ -12,7 +12,7 @@ class PostController extends Controller
     public function index(PostRepositorys $posts)
     {
         return view('posts.index', [
-            'posts' => $posts->index()
+            'posts' => $posts->index('web')
         ]);
     }
 
