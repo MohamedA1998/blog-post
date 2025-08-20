@@ -16,7 +16,7 @@ class Post extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function getImageAttribute()
+    public function imageUrl()
     {
         if(Str::isUrl($this->attributes['image']) || empty($this->attributes['image'])){
             return $this->attributes['image'];

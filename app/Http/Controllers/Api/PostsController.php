@@ -7,8 +7,6 @@ use App\Http\Requests\PostRequest;
 use App\Http\Resources\PostResource;
 use App\Models\Post;
 use App\Repository\PostRepositorys;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 
 
 class PostsController extends Controller
@@ -67,8 +65,8 @@ class PostsController extends Controller
 
     public function destroy($post, PostRepositorys $postRepositorys)
     {
-        $postRepositorys->destroy($post);
+        $delete = $postRepositorys->destroy($post);
 
-        return $this->apiResponse([]);
+        return $this->apiResponse([], $delete ? 200 : 404);
     }
 }
