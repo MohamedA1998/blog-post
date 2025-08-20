@@ -38,7 +38,7 @@ class PostRepositorys
     {
         $post = $this->post?->find($id);
 
-        if($data['image']){
+        if(isset($data['image'])){
             Storage::delete($post->image);
             
             $data['image'] =  Storage::putFile('posts', $data['image']);

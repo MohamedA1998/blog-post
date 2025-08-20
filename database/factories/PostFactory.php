@@ -17,9 +17,9 @@ class PostFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => fake()->sentence(),
-            'content' => fake()->paragraph(),
-            'image' => fake()->imageUrl(),
+            'title' => fake()->sentence(3),
+            'content' => fake()->paragraph(2),
+            'image' => "https://placehold.co/600x400?text=" . fake()->word(),
         ];
     }
 }
