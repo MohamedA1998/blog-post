@@ -9,6 +9,9 @@ use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index(PostRepositorys $posts)
     {
         return view('posts.index', [
@@ -16,17 +19,39 @@ class PostController extends Controller
         ]);
     }
 
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(PostRequest $request, PostRepositorys $postRepositorys)
+    {
+        $postRepositorys->store([
+            ...$request->validated(),
+            'user_id' => 1,
+        ]);
 
+        return $this->apiResponse([], 201);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
     public function update(PostRequest $request, Post $post, PostRepositorys $postRepositorys)
     {
-        $postRepositorys->update(
+        $update = $postRepositorys->update(
             $post->id,
             $request->validated()
         );
 
-        $imageUrl = $postRepositorys->show($post->id)->imageUrl();
+        return $this->apiResponse([], $update ? 200 : 404);
+    }
 
-        return response()
-            ->json(['image_url' => $imageUrl]);
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Request $request, Post $post, PostRepositorys $postRepositorys)
+    {
+        $delete = $postRepositorys->destroy($post->id);
+
+        return $this->apiResponse([], $delete ? 200 : 404);
     }
 }
