@@ -25,6 +25,7 @@
     <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('assets/js/CrudService.js') }}"></script>
     <script src="{{ asset('assets/js/helper.js') }}"></script>
     @stack('scripts')
 </body>

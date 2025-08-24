@@ -78,7 +78,8 @@
                     </div>
                     <div class="modal-footer" id="modalFooter">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" id="saveChangesBtn" onclick="submitForm()">Save Changes</button>
+                        <button type="button" class="btn btn-primary" id="saveChangesBtn" onclick="submitForm()">Save
+                            Changes</button>
                     </div>
                 </form>
             </div>
@@ -124,7 +125,6 @@
                 $modal.modal('show');
             }
 
-
             const routes = {
                 store: "{{ route('post.store') }}",
                 update: id => `{{ route('post.update', ':id') }}`.replace(':id', id)
@@ -142,23 +142,22 @@
                 if (image) formData.append('image', image);
 
                 const url = id ? routes.update(id) : routes.store;
-                if (id) formData.append('_method', 'PATCH');
 
-                $.ajax({
-                    method: 'POST',
-                    url: url,
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    success: function() {
+                const requestService = new CrudService({baseUrl: url});
+
+                if (id) {
+                    requestService.update(formData, res => {
                         $('#postModal').modal('hide');
-                        showAlert(id ? 'Successfuly post updated' : 'Successfuly post created', 'success');
-                        setTimeout(() => location.reload(), 1000);
-                    },
-                    error: function() {
-                        showAlert('we have an error', 'error');
-                    }
-                });
+                        showAlert('Successfuly post updated', 'success');
+                        setTimeout(() => location.reload(), 2000);
+                    }, err => showAlert('we have an error', 'error'))
+                } else {
+                    requestService.create(formData, res => {
+                        $('#postModal').modal('hide');
+                        showAlert('Successfuly post created', 'success');
+                        setTimeout(() => location.reload(), 2000);
+                    }, err => showAlert('we have an error', 'error'))
+                }
             }
 
             function deletePost(id) {
